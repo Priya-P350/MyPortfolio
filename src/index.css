@@ -1,0 +1,303 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+
+  /* Requested Primary Winter Palette: #90D5FF Sky Frost & Crisp White (#FFFFFF) */
+  --sky-frost: #90d5ff;
+  --sky-frost-soft: #d6efff;
+  --sky-frost-deep: #1b6fa8;
+
+  --bg-page: #f6fbff;
+  --bg-elevated: #edf7ff;
+  --bg-section-alt: #ffffff;
+  --bg-card: rgba(255, 255, 255, 0.84);
+  --bg-card-hover: rgba(255, 255, 255, 0.96);
+  --bg-nav: rgba(255, 255, 255, 0.84);
+  --bg-input: rgba(255, 255, 255, 0.95);
+  --bg-badge: rgba(144, 213, 255, 0.24);
+  --bg-drawer: rgba(255, 255, 255, 0.96);
+
+  /* High-contrast accessible ink for crisp readability on White & #90D5FF */
+  --text-primary: #0b223d;
+  --text-secondary: #2d4c6e;
+  --text-muted: #587595;
+
+  --accent-primary: #1b6fa8;      /* Accessible sky blue for text/icons on white */
+  --accent-secondary: #227ab5;    /* Accessible companion blue for readable labels/subtitles */
+  --accent-ink: #0b223d;          /* Dark crisp ink on #90D5FF filled buttons */
+  --accent-glow: rgba(144, 213, 255, 0.42);
+  --accent-glow-sage: rgba(144, 213, 255, 0.25);
+
+  --border-frost: rgba(144, 213, 255, 0.5);
+  --border-frost-strong: #90d5ff;
+  --border-subtle: rgba(11, 34, 61, 0.08);
+
+  --shadow-frost: 0 20px 50px -24px rgba(27, 111, 168, 0.16);
+  --shadow-soft: 0 12px 30px -14px rgba(144, 213, 255, 0.65);
+
+  --status-error: #b91c1c;
+  --status-error-bg: rgba(254, 226, 226, 0.85);
+  --status-error-border: #dc2626;
+  --status-success: #047857;
+  --status-success-border: #059669;
+
+  --ridge-far: rgba(144, 213, 255, 0.28);
+  --ridge-near: rgba(214, 239, 255, 0.65);
+  --ridge-line: rgba(27, 111, 168, 0.18);
+}
+
+/* Optional Deep Midnight + #90D5FF Dark Mode (when user clicks theme toggle) */
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+
+  --bg-page: #07162a;
+  --bg-elevated: #0b1f38;
+  --bg-section-alt: #091a30;
+  --bg-card: rgba(12, 33, 59, 0.72);
+  --bg-card-hover: rgba(17, 45, 79, 0.86);
+  --bg-nav: rgba(7, 22, 42, 0.82);
+  --bg-input: rgba(7, 22, 42, 0.78);
+  --bg-badge: rgba(144, 213, 255, 0.14);
+  --bg-drawer: rgba(9, 26, 48, 0.96);
+
+  --text-primary: #ffffff;
+  --text-secondary: #d4e8f8;
+  --text-muted: #90b4d4;
+
+  --accent-primary: #90d5ff;
+  --accent-secondary: #90d5ff;
+  --accent-ink: #07162a;
+  --accent-glow: rgba(144, 213, 255, 0.28);
+  --accent-glow-sage: rgba(144, 213, 255, 0.18);
+
+  --border-frost: rgba(144, 213, 255, 0.22);
+  --border-frost-strong: #90d5ff;
+  --border-subtle: rgba(255, 255, 255, 0.09);
+
+  --shadow-frost: 0 24px 56px -26px rgba(2, 8, 18, 0.85);
+  --shadow-soft: 0 14px 32px -14px rgba(144, 213, 255, 0.35);
+
+  --status-error: #fca5a5;
+  --status-error-bg: rgba(127, 29, 29, 0.35);
+  --status-error-border: #f87171;
+  --status-success: #6ee7b7;
+  --status-success-border: #34d399;
+
+  --ridge-far: rgba(144, 213, 255, 0.12);
+  --ridge-near: rgba(13, 35, 62, 0.88);
+  --ridge-line: rgba(144, 213, 255, 0.32);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    background-color: var(--bg-page);
+    background-image:
+      radial-gradient(ellipse 85% 50% at 18% -5%, rgba(144, 213, 255, 0.36), transparent 64%),
+      radial-gradient(ellipse 70% 44% at 88% 10%, rgba(144, 213, 255, 0.24), transparent 64%);
+    color: var(--text-primary);
+    overflow-x: clip;
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) body {
+    background-image:
+      radial-gradient(ellipse 85% 50% at 18% -5%, rgba(144, 213, 255, 0.14), transparent 64%),
+      radial-gradient(ellipse 70% 44% at 88% 10%, rgba(144, 213, 255, 0.1), transparent 64%);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: "Montserrat", "Inter", system-ui, sans-serif;
+  }
+
+  .font-sans {
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+  }
+
+  code, pre, .font-mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+
+  ::selection {
+    background-color: rgba(144, 213, 255, 0.48);
+    color: var(--text-primary);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Crisp #90D5FF scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-page);
+}
+::-webkit-scrollbar-thumb {
+  background: #90d5ff;
+  border-radius: 999px;
+  border: 2px solid var(--bg-page);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #5cbcf7;
+}
+
+/* Frosted Glass Surface */
+.frost-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-frost);
+  backdrop-filter: blur(14px) saturate(120%);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  box-shadow: var(--shadow-frost);
+  transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.frost-card:hover {
+  border-color: var(--border-frost-strong);
+  background: var(--bg-card-hover);
+}
+
+.frost-nav {
+  background: var(--bg-nav);
+  border: 1px solid var(--border-frost);
+  backdrop-filter: blur(18px) saturate(130%);
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
+  box-shadow: var(--shadow-frost);
+}
+
+/* Sky Frost Heading Gradient */
+.frost-heading-accent {
+  background: linear-gradient(
+    115deg,
+    var(--text-primary) 0%,
+    var(--accent-primary) 52%,
+    #58b8f5 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .frost-heading-animated {
+    animation: skyFrostShift 12s ease-in-out infinite;
+  }
+}
+
+@keyframes skyFrostShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+[data-motion-paused="true"] .frost-heading-animated {
+  animation-play-state: paused !important;
+}
+
+/* Primary #90D5FF CTA button */
+.btn-primary-winter {
+  background: #90d5ff;
+  color: #0b223d;
+  border: 1px solid rgba(27, 111, 168, 0.22);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+.btn-primary-winter:hover {
+  transform: translateY(-2px);
+  background: #77cbff;
+}
+
+/* Accessible Visually Hidden */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Form Validation */
+.form-field-input {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  min-height: 48px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-frost);
+  color: var(--text-primary);
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-field-input::placeholder {
+  color: var(--text-muted);
+}
+
+.form-field-input:focus-visible {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.field-error-msg {
+  display: none;
+  color: var(--status-error);
+  font-size: 0.875rem;
+  margin-top: 0.375rem;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+:is(.form-field-input:user-invalid, .form-field-input.user-invalid-fallback) {
+  border-color: var(--status-error-border);
+  background: var(--status-error-bg);
+}
+
+:is(.form-field-input:user-invalid, .form-field-input.user-invalid-fallback) + .field-error-msg {
+  display: flex;
+}
+
+:is(.form-field-input:user-valid, .form-field-input.user-valid-fallback) {
+  border-color: var(--status-success-border);
+}
+
+/* Theme toggle icon visibility — defaults to showing Moon (light #90D5FF + white active) */
+.theme-icon-sun {
+  display: none;
+}
+.theme-icon-moon {
+  display: inline-flex;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-sun {
+  display: inline-flex;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-moon {
+  display: none;
+}

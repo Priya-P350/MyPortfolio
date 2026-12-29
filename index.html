@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <script>
+      try {
+        var savedTheme = localStorage.getItem("winter-portfolio-theme-v4");
+        if (savedTheme === "light" || savedTheme === "dark") {
+          document.querySelector('meta[name="color-scheme"]').content = savedTheme;
+        }
+      } catch (e) {}
+    </script>
+    <title>Priya Kumari Patel | Full Stack Developer &amp; AI Enthusiast</title>
+    <meta
+      name="description"
+      content="Portfolio of Priya Kumari Patel — Computer Science Engineering student, Full Stack Developer, AI Enthusiast, Java &amp; DSA Problem Solver, and Technical Leader from Bhopal, India."
+    />
+    <meta
+      name="keywords"
+      content="Priya Kumari Patel, Full Stack Developer, AI Enthusiast, React, Node.js, Java, DSA, Portfolio, Bhopal, TIT Science"
+    />
+    <meta name="author" content="Priya Kumari Patel" />
+    <meta property="og:title" content="Priya Kumari Patel | Creating Tomorrow, One Line at a Time." />
+    <meta
+      property="og:description"
+      content="Clean #90D5FF and white winter-inspired developer portfolio showcasing full-stack engineering, AI projects, cybersecurity deception, and Rotaract leadership."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2390D5FF'/%3E%3Cpath d='M32 10v44M10 32h44M16 16l32 32M48 16L16 48' stroke='%23FFFFFF' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;1,500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
