@@ -6,7 +6,7 @@ import { NAV_LINKS, SITE_CONFIG } from '../config/portfolioData';
 export default function Navbar({
   view = 'portfolio',
   motionPaused,
-  add,
+  onToggleMotion,
   onToggleTheme,
   onOpenAboutSidebar,
   onOpenResume,
