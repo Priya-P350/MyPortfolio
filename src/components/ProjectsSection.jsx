@@ -48,7 +48,6 @@ export default function ProjectsSection() {
     <section id="projects" className="relative py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="Selected Projects"
           title="Things I've Built"
           subtitle="A focused collection of my work across cybersecurity deception, local AI systems, full-stack platforms, machine learning, and hackathons."
         />

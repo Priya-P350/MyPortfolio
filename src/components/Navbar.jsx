@@ -6,7 +6,7 @@ import { NAV_LINKS, SITE_CONFIG } from '../config/portfolioData';
 export default function Navbar({
   view = 'portfolio',
   motionPaused,
-  onToggleMotion,
+  add,
   onToggleTheme,
   onOpenAboutSidebar,
   onOpenResume,
@@ -77,9 +77,7 @@ export default function Navbar({
             <span className="font-display text-sm font-bold tracking-tight text-[var(--text-primary)] sm:text-base">
               {SITE_CONFIG.shortName}
             </span>
-            <span className="mt-0.5 font-mono text-[10px] tracking-[0.16em] text-[var(--accent-secondary)] uppercase">
-              Portfolio
-            </span>
+            
           </span>
         </a>
 

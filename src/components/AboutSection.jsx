@@ -48,11 +48,7 @@ export default function AboutSection({ onOpenSidebar }) {
   return (
     <section id="about" className="relative py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          eyebrow="About Me"
-          title="A Little About Me"
-          subtitle="Combining engineering discipline, creative curiosity, and people-first leadership."
-        />
+        
 
         {/* Dedicated Photo Section + About Narrative */}
         <div className="mt-14 grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
@@ -95,7 +91,7 @@ export default function AboutSection({ onOpenSidebar }) {
               <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-6">
                 <div className="flex flex-wrap gap-2">
                   <span className="rounded-full border border-[#90D5FF] bg-[var(--bg-badge)] px-3.5 py-1 font-mono text-xs font-medium text-[var(--accent-primary)]">
-                    B.Tech CSE · 3rd Year
+                    B.Tech CSE · 4th Year
                   </span>
                   <span className="rounded-full border border-[var(--border-frost)] bg-[var(--bg-input)] px-3.5 py-1 font-mono text-xs text-[var(--text-secondary)]">
                     TIT &amp; Science, Bhopal

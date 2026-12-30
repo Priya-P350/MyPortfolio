@@ -23,7 +23,6 @@ export const HERO_ROLES = [
   "Full Stack Developer",
   "AI Enthusiast",
   "Java & DSA Problem Solver",
-  "Technical Leader",
 ];
 
 export const ABOUT_STATS = [
@@ -168,7 +167,7 @@ export const FEATURED_PROJECTS = [
       "Integrated Razorpay payment flow with REST APIs & MongoDB",
     ],
     tech: ["JavaScript", "React", "Node.js", "MongoDB", "Nodemailer", "Razorpay"],
-    githubUrl: "",
+    githubUrl: "https://github.com/Priya-P350/Event-Management",
     liveUrl: "",
   },
   {

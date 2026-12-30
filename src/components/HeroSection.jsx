@@ -67,16 +67,6 @@ export default function HeroSection({ onOpenResume }) {
           animate="visible"
           className="flex flex-col items-start"
         >
-          <motion.div
-            variants={item}
-            className="mb-6 inline-flex items-center gap-2.5 font-mono text-xs tracking-[0.18em] text-[var(--accent-primary)] uppercase"
-          >
-            <span className="h-px w-8 bg-[var(--accent-primary)]/70" aria-hidden="true" />
-            <span>Winter Wonderland</span>
-            <span className="text-[var(--text-muted)]" aria-hidden="true">·</span>
-            <span className="text-[var(--accent-secondary)]">Beyond the Ordinary</span>
-          </motion.div>
-
           <motion.h1
             variants={item}
             className="font-display text-4xl leading-[1.08] font-bold tracking-tight text-[var(--text-primary)] sm:text-5xl md:text-6xl xl:text-[4.5rem]"
